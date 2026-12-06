@@ -44,10 +44,13 @@ function getInitialResolvedTheme(theme: ThemeMode): 'light' | 'dark' {
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<ThemeMode>(getInitialTheme);
+  const [theme, setThemeState] = useState<ThemeMode>(() => getInitialTheme());
   const [resolvedTheme, setResolvedTheme] = useState<'light' | 'dark'>(() => getInitialResolvedTheme(getInitialTheme()));
+  const [mounted, setMounted] = useState(false);
 
   useLayoutEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setMounted(true);
     const media = window.matchMedia('(prefers-color-scheme: dark)');
     const apply = () => {
       const current = localStorage.getItem('ns_theme') as ThemeMode | null;
@@ -71,8 +74,12 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     document.documentElement.classList.toggle('dark', isDark);
   };
 
+  // During SSR and initial hydration, use default values to avoid hydration mismatch
+  const serverSafeTheme = mounted ? theme : 'system';
+  const serverSafeResolvedTheme = mounted ? resolvedTheme : 'light';
+
   return (
-    <ThemeContext.Provider value={{ theme, resolvedTheme, setTheme }}>
+    <ThemeContext.Provider value={{ theme: serverSafeTheme, resolvedTheme: serverSafeResolvedTheme, setTheme }}>
       {children}
     </ThemeContext.Provider>
   );
@@ -84,9 +91,12 @@ function getInitialLanguage(): Language {
 }
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguageState] = useState<Language>(getInitialLanguage);
+  const [language, setLanguageState] = useState<Language>(() => getInitialLanguage());
+  const [mounted, setMounted] = useState(false);
 
   useLayoutEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setMounted(true);
     const sync = () => setLanguageState(getStoredLanguage());
     window.addEventListener(LANGUAGE_EVENT, sync);
     window.addEventListener('storage', (e: StorageEvent) => {
@@ -106,8 +116,11 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     window.dispatchEvent(new CustomEvent(LANGUAGE_EVENT, { detail: lang }));
   };
 
+  // During SSR and initial hydration, use default values to avoid hydration mismatch
+  const serverSafeLanguage = mounted ? language : 'en';
+
   return (
-    <LanguageContext.Provider value={{ language, setLanguage }}>
+    <LanguageContext.Provider value={{ language: serverSafeLanguage, setLanguage }}>
       {children}
     </LanguageContext.Provider>
   );

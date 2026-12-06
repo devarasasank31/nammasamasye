@@ -244,6 +244,7 @@ const translations: Record<string, Record<Language, string>> = {
   'btn.back': { en: '← Back', kn: '← ಹಿಂದೆ', hi: '← वापस', te: '← వెనుకకు' },
   'btn.yes': { en: 'Yes', kn: 'ಹೌದು', hi: 'हाँ', te: 'అవును' },
   'btn.no': { en: 'No', kn: 'ಇಲ್ಲ', hi: 'नहीं', te: 'కాదు' },
+  'btn.continue': { en: 'Continue', kn: 'ಮುಂದುವರಿಸಿ', hi: 'जारी रखें', te: 'కొనసాగించండి' },
   'btn.stop': { en: 'Stop', kn: 'ನಿಲ್ಲಿಸಿ', hi: 'रोकें', te: 'ఆపండి' },
   'btn.done': { en: 'Done', kn: 'ಆಯ್ತು', hi: 'हो गया', te: 'అయ్యింది' },
   'input.type_message': { en: 'Type a message...', kn: 'ಸಂದೇಶ ಟೈಪ್ ಮಾಡಿ...', hi: 'संदेश टाइप करें...', te: 'సందేశం టైప్ చేయండి...' },

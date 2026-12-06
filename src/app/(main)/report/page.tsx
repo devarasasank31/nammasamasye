@@ -146,7 +146,10 @@ export default function ReportPage() {
   // translate it before it goes anywhere near the workflow.
   const voiceTextRef = useRef(false);
 
-  const [lang, setLang] = useState<Language>('en');
+  const [lang, setLang] = useState<Language>(() => {
+    if (typeof window === 'undefined') return 'en';
+    return getStoredLanguage();
+  });
   const [step, setStep] = useState<Step>('greeting');
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [inputValue, setInputValue] = useState('');
@@ -594,10 +597,16 @@ export default function ReportPage() {
     setOriginalText(heard);
     addUserMessage(heard);
 
-    // Abuse or off-topic rants never reach the classifier (and are never
-    // saved as suggestions) — politely redirect and keep the step open.
-    if (shouldGuard(heard)) {
-      addBotMessage(guardReply(lang));
+    try {
+      // Abuse or off-topic rants never reach the classifier (and are never
+      // saved as suggestions) — politely redirect and keep the step open.
+      if (shouldGuard(heard)) {
+        addBotMessage(guardReply(lang));
+        return;
+      }
+    } catch (err) {
+      console.error('Free text submit error:', err);
+      setInputValue(heard);
       return;
     }
 
@@ -743,41 +752,52 @@ export default function ReportPage() {
     if (!inputValue.trim() || !selectedScenario) return;
     const answer = inputValue.trim();
     const question = selectedScenario.workflow[currentQuestionIdx];
+    if (!question) {
+      // Workflow complete but step not advanced — move on safely.
+      moveToNextQuestion();
+      return;
+    }
     setInputValue('');
 
-    // Voice answers are kept exactly as spoken (place names and all), but the
-    // call still identifies the language so the microphone follows along.
-    if (voiceTextRef.current) {
-      voiceTextRef.current = false;
-      await maybeTranslateVoice(answer, false);
-    }
+    try {
+      // Voice answers are kept exactly as spoken (place names and all), but the
+      // call still identifies the language so the microphone follows along.
+      if (voiceTextRef.current) {
+        voiceTextRef.current = false;
+        await maybeTranslateVoice(answer, false);
+      }
 
-    if (question.type === 'location') setLocation(answer);
-    addUserMessage(answer);
-    setAnswers(prev => ({ ...prev, [question.id]: answer }));
+      if (question.type === 'location') setLocation(answer);
+      addUserMessage(answer);
+      setAnswers(prev => ({ ...prev, [question.id]: answer }));
 
-    // Boolean evidence trigger
-    if (question.type === 'boolean' && isYesAnswer(answer)) {
-      const evKeywords = ['photo', 'video', 'evidence', 'witness', 'screenshots', 'communication', 'documents', 'notices'];
-      if (evKeywords.some(kw => question.id.toLowerCase().includes(kw))) {
+      // Boolean evidence trigger
+      if (question.type === 'boolean' && isYesAnswer(answer)) {
+        const evKeywords = ['photo', 'video', 'evidence', 'witness', 'screenshots', 'communication', 'documents', 'notices'];
+        if (evKeywords.some(kw => question.id.toLowerCase().includes(kw))) {
+          setTimeout(() => {
+            addBotMessage(t('bot.evidence_links', lang));
+            setShowEvidenceForm(true);
+          }, 300);
+          return;
+        }
+      }
+
+      // Evidence type question
+      if (question.type === 'evidence') {
         setTimeout(() => {
           addBotMessage(t('bot.evidence_links', lang));
           setShowEvidenceForm(true);
         }, 300);
         return;
       }
-    }
 
-    // Evidence type question
-    if (question.type === 'evidence') {
-      setTimeout(() => {
-        addBotMessage(t('bot.evidence_links', lang));
-        setShowEvidenceForm(true);
-      }, 300);
-      return;
+      moveToNextQuestion();
+    } catch (err) {
+      console.error('Workflow answer error:', err);
+      // Restore input on error so the citizen can retry.
+      setInputValue(answer);
     }
-
-    moveToNextQuestion();
   };
 
   const handleSkipQuestion = () => {
@@ -1798,10 +1818,15 @@ export default function ReportPage() {
               <input ref={inputRef} type="text" value={inputValue}
                 onChange={e => { voiceTextRef.current = false; setInputValue(e.target.value); }}
                 onKeyDown={e => {
-                  if (e.key === 'Enter') {
-                    if (step === 'free_text') handleFreeTextSubmit();
-                    else if (step === 'workflow') handleWorkflowAnswer();
-                    else if (inputValue.trim()) handleFreeTextSubmit();
+                  if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    try {
+                      if (step === 'free_text') handleFreeTextSubmit();
+                      else if (step === 'workflow') handleWorkflowAnswer();
+                      else if (inputValue.trim()) handleFreeTextSubmit();
+                    } catch (err) {
+                      console.error('Enter key handler error:', err);
+                    }
                   }
                 }}
                 placeholder={
@@ -1812,15 +1837,36 @@ export default function ReportPage() {
                 list={step === 'workflow' && currentQuestion?.suggest ? `suggest-${currentQuestion.suggest}` : undefined}
                 className="flex-1 px-4 py-3 rounded-xl border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition text-sm"
               />
-              <button onClick={() => {
-                  if (step === 'free_text') handleFreeTextSubmit();
-                  else if (step === 'workflow') handleWorkflowAnswer();
-                  else if (inputValue.trim()) handleFreeTextSubmit();
-                }}
-                disabled={!inputValue.trim()}
-                className="p-3 rounded-xl gradient-bg text-white hover:opacity-90 transition disabled:opacity-40">
-                <Send size={20} />
-              </button>
+              {(() => {
+                const q = step === 'workflow' ? currentQuestion : null;
+                const hasCustomInput = step === 'workflow' && q && ['select', 'boolean', 'location', 'evidence'].includes(q.type);
+                const isCustomInputOpen = step === 'workflow' && q?.type === 'select' && showCustomInput;
+                
+                if (hasCustomInput && !isCustomInputOpen) {
+                  // For select/boolean/location/evidence questions, show Continue button
+                  return (
+                    <button onClick={moveToNextQuestion}
+                      disabled={step === 'workflow' && q?.type === 'location' && !pickedLocation && !location}
+                      className="p-3 rounded-xl gradient-bg text-white hover:opacity-90 transition disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2">
+                    <span className="text-sm font-medium">{t('btn.continue', lang)}</span>
+                    <ChevronRight size={18} />
+                    </button>
+                  );
+                }
+                
+                // For free_text, workflow with text/date input, or custom input open - show Send button
+                return (
+                  <button onClick={() => {
+                      if (step === 'free_text') handleFreeTextSubmit();
+                      else if (step === 'workflow') handleWorkflowAnswer();
+                      else if (inputValue.trim()) handleFreeTextSubmit();
+                    }}
+                    disabled={!inputValue.trim()}
+                    className="p-3 rounded-xl gradient-bg text-white hover:opacity-90 transition disabled:opacity-40">
+                    <Send size={20} />
+                  </button>
+                );
+              })()}
             </div>
           </div>
         </div>
