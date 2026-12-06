@@ -1,79 +1,601 @@
 @import "tailwindcss";
 
-@theme {
-  --color-primary: #e94560;
-  --color-primary-dark: #c93852;
-  --color-primary-light: #ff6b81;
-  --color-secondary: #0f3460;
-  --color-secondary-light: #16537e;
-  --color-accent: #1a936f;
-  --color-accent-light: #88d498;
-  --color-surface: #f8f9fa;
-  --color-surface-dark: #e9ecef;
-  --color-text: #212529;
-  --color-text-light: #6c757d;
-  --color-border: #dee2e6;
-  --color-danger: #dc3545;
-  --color-warning: #ffc107;
-  --color-success: #28a745;
-  --color-info: #17a2b8;
-}
+/* 
+   Namma Samasye — Karnataka Design System
+   "Contemporary Karnataka — rooted in culture, built for the future."
+*/
 
+/* ─── Font Loading ────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@300;400;500;600;700&display=swap');
+
+/* ─── Design Tokens — Light Mode ──────────────────────────────────── */
 :root {
-  --primary: #e94560;
-  --secondary: #0f3460;
-  --accent: #1a936f;
+  /* Karnataka Heritage Palette */
+  --color-heritage-red: #B3262D;
+  --color-heritage-red-dark: #8B1E22;
+  --color-heritage-red-light: #D43A3A;
+  --color-kannada-gold: #F3C94B;
+  --color-kannada-gold-dark: #D4A83A;
+  --color-kannada-gold-light: #F5D76B;
+  --color-forest-green: #1E624B;
+  --color-forest-green-dark: #164A38;
+  --color-forest-green-light: #2A7A5D;
+  --color-warm-ivory: #F7F4ED;
+  --color-warm-ivory-dark: #E8E4DB;
+  --color-charcoal: #222622;
+  --color-charcoal-light: #3A3E3A;
+
+  /* Semantic Colors */
+  --color-primary: var(--color-heritage-red);
+  --color-primary-dark: var(--color-heritage-red-dark);
+  --color-primary-light: var(--color-heritage-red-light);
+  --color-secondary: var(--color-forest-green);
+  --color-secondary-dark: var(--color-forest-green-dark);
+  --color-secondary-light: var(--color-forest-green-light);
+  --color-accent: var(--color-kannada-gold);
+  --color-accent-dark: var(--color-kannada-gold-dark);
+  --color-accent-light: var(--color-kannada-gold-light);
+  --color-surface: #FFFFFF;
+  --color-surface-elevated: #FEFEFE;
+  --color-surface-muted: var(--color-warm-ivory);
+  --color-background: var(--color-warm-ivory);
+  --color-text-primary: var(--color-charcoal);
+  --color-text-secondary: #5A5E5A;
+  --color-text-muted: #8A8E8A;
+  --color-border: #D4D8D4;
+  --color-border-strong: #B4B8B4;
+  --color-focus: var(--color-heritage-red);
+  --color-focus-ring: rgba(179, 38, 45, 0.25);
+  
+  /* Status Colors */
+  --color-success: var(--color-forest-green);
+  --color-success-light: rgba(30, 98, 75, 0.1);
+  --color-warning: var(--color-kannada-gold-dark);
+  --color-warning-light: rgba(212, 168, 58, 0.15);
+  --color-danger: var(--color-heritage-red);
+  --color-danger-light: rgba(179, 38, 45, 0.1);
+  --color-info: #0F4A7C;
+  --color-info-light: rgba(15, 74, 124, 0.1);
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(34, 38, 34, 0.05);
+  --shadow-md: 0 4px 12px rgba(34, 38, 34, 0.08);
+  --shadow-lg: 0 12px 28px rgba(34, 38, 34, 0.1);
+  --shadow-xl: 0 20px 40px rgba(34, 38, 34, 0.12);
+  --shadow-glow: 0 0 24px rgba(179, 38, 45, 0.18);
+
+  /* Border Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Transitions */
+  --transition-fast: 120ms ease;
+  --transition-base: 200ms ease;
+  --transition-slow: 300ms ease;
+
+  /* Typography Scale */
+  --font-sans: 'Geist', system-ui, -apple-system, sans-serif;
+  --font-kannada: 'Noto Sans Kannada', 'Geist', sans-serif;
+  --font-devanagari: 'Noto Sans Devanagari', 'Geist', sans-serif;
+  --font-telugu: 'Noto Sans Telugu', 'Geist', sans-serif;
+  
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+  
+  --leading-tight: 1.1;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.625;
 }
 
+/* ─── Dark Mode Tokens ────────────────────────────────────────────── */
+.dark {
+  --color-surface: #1A1D1A;
+  --color-surface-elevated: #222622;
+  --color-surface-muted: #2A2E2A;
+  --color-background: #161916;
+  --color-text-primary: #F0F2F0;
+  --color-text-secondary: #B8BCB8;
+  --color-text-muted: #8A8E8A;
+  --color-border: #3A3E3A;
+  --color-border-strong: #4A4E4A;
+  --color-focus: #D43A3A;
+  --color-focus-ring: rgba(212, 58, 58, 0.35);
+  
+  --color-success: #2A7A5D;
+  --color-success-light: rgba(42, 122, 93, 0.18);
+  --color-warning: #F5D76B;
+  --color-warning-light: rgba(245, 215, 107, 0.18);
+  --color-danger: #D43A3A;
+  --color-danger-light: rgba(212, 58, 58, 0.18);
+  --color-info: #3A8FD8;
+  --color-info-light: rgba(58, 143, 216, 0.18);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.25);
+  --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.3);
+  --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.35);
+  --shadow-glow: 0 0 24px rgba(212, 58, 58, 0.25);
+
+  --color-warm-ivory: #1E221E;
+  --color-warm-ivory-dark: #262A26;
+}
+
+/* ─── Tailwind v4 Theme Mapping ───────────────────────────────────── */
+@theme {
+  /* Colors */
+  --color-primary: var(--color-primary);
+  --color-primary-dark: var(--color-primary-dark);
+  --color-primary-light: var(--color-primary-light);
+  --color-secondary: var(--color-secondary);
+  --color-secondary-dark: var(--color-secondary-dark);
+  --color-secondary-light: var(--color-secondary-light);
+  --color-accent: var(--color-accent);
+  --color-accent-dark: var(--color-accent-dark);
+  --color-accent-light: var(--color-accent-light);
+  --color-surface: var(--color-surface);
+  --color-surface-elevated: var(--color-surface-elevated);
+  --color-surface-muted: var(--color-surface-muted);
+  --color-background: var(--color-background);
+  --color-text: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-text-muted: var(--color-text-muted);
+  --color-border: var(--color-border);
+  --color-border-strong: var(--color-border-strong);
+  --color-success: var(--color-success);
+  --color-warning: var(--color-warning);
+  --color-danger: var(--color-danger);
+  --color-info: var(--color-info);
+  
+  /* Fonts */
+  --font-sans: var(--font-sans);
+  --font-kannada: var(--font-kannada);
+  --font-devanagari: var(--font-devanagari);
+  --font-telugu: var(--font-telugu);
+  
+  /* Spacing */
+  --spacing-1: var(--space-1);
+  --spacing-2: var(--space-2);
+  --spacing-3: var(--space-3);
+  --spacing-4: var(--space-4);
+  --spacing-5: var(--space-5);
+  --spacing-6: var(--space-6);
+  --spacing-8: var(--space-8);
+  --spacing-10: var(--space-10);
+  --spacing-12: var(--space-12);
+  --spacing-16: var(--space-16);
+  
+  /* Border Radius */
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --radius-full: var(--radius-full);
+  
+  /* Shadows */
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-xl: var(--shadow-xl);
+  
+  /* Transitions */
+  --transition-fast: var(--transition-fast);
+  --transition-base: var(--transition-base);
+  --transition-slow: var(--transition-slow);
+  
+  /* Custom Animations */
+  --animate-fade-in: fade-in 0.4s var(--transition-base) forwards;
+  --animate-slide-in-right: slide-in-right 0.4s var(--transition-base) forwards;
+  --animate-scale-in: scale-in 0.3s var(--transition-base) forwards;
+  --animate-pulse-soft: pulse-soft 2s ease-in-out infinite;
+  --animate-shimmer: shimmer 2s infinite;
+}
+
+/* Custom Utilities for Animations */
+@utility animate-fade-in {
+  animation: var(--animate-fade-in);
+}
+
+@utility animate-slide-in-right {
+  animation: var(--animate-slide-in-right);
+}
+
+@utility animate-scale-in {
+  animation: var(--animate-scale-in);
+}
+
+@utility animate-pulse-soft {
+  animation: var(--animate-pulse-soft);
+}
+
+@utility animate-shimmer {
+  animation: var(--animate-shimmer);
+}
+
+/* ─── Base Styles ─────────────────────────────────────────────────── */
 * {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  background: #f8f9fa;
-  color: #212529;
+  font-family: var(--font-sans);
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  line-height: var(--leading-normal);
+  transition: background-color var(--transition-base), color var(--transition-base);
 }
 
-/* Chat bubble animation */
-.chat-bubble {
-  animation: fadeInUp 0.3s ease-out;
+/* Language-specific font stacks */
+.lang-kn body,
+.lang-kn input,
+.lang-kn textarea,
+.lang-kn select,
+.lang-kn button {
+  font-family: var(--font-kannada), var(--font-sans);
 }
 
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+.lang-hi body,
+.lang-hi input,
+.lang-hi textarea,
+.lang-hi select,
+.lang-hi button {
+  font-family: var(--font-devanagari), var(--font-sans);
 }
 
-/* Pulse glow for buttons */
-@keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(233, 69, 96, 0.4); }
-  50% { box-shadow: 0 0 0 8px rgba(233, 69, 96, 0); }
+.lang-te body,
+.lang-te input,
+.lang-te textarea,
+.lang-te select,
+.lang-te button {
+  font-family: var(--font-telugu), var(--font-sans);
 }
 
-.pulse-glow {
-  animation: pulse-glow 2s infinite;
+/* Focus Styles */
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
 }
 
-/* Glass morphism */
+/* Selection */
+::selection {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-surface-muted);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}
+
+/* ─── Utility Classes ─────────────────────────────────────────────── */
+
+/* Glass Morphism */
 .glass {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(255, 255, 255, 0.3);
 }
 
-/* Gradient background */
-.gradient-bg {
-  background: linear-gradient(135deg, #e94560 0%, #0f3460 100%);
+.dark .glass {
+  background: rgba(26, 29, 26, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-/* Mobile height fix */
+/* Gradient Backgrounds */
+.gradient-heritage {
+  background: linear-gradient(135deg, var(--color-heritage-red) 0%, var(--color-forest-green) 100%);
+}
+
+.gradient-gold {
+  background: linear-gradient(135deg, var(--color-kannada-gold) 0%, var(--color-heritage-red) 100%);
+}
+
+.gradient-subtle {
+  background: linear-gradient(135deg, var(--color-surface-muted) 0%, var(--color-background) 100%);
+}
+
+/* Gradient Text */
+.gradient-text-heritage {
+  background: linear-gradient(135deg, var(--color-heritage-red), var(--color-forest-green));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-gold {
+  background: linear-gradient(135deg, var(--color-kannada-gold), var(--color-heritage-red));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Buttons */
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-medium text-white transition-all duration-200;
+  background: linear-gradient(135deg, var(--color-heritage-red) 0%, var(--color-forest-green) 100%);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg), var(--shadow-glow);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-medium transition-all duration-200;
+  background: var(--color-surface-elevated);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+}
+
+.btn-secondary:hover {
+  background: var(--color-surface-muted);
+  border-color: var(--color-border-strong);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-ghost {
+  @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-medium transition-all duration-200;
+  color: var(--color-text-secondary);
+  background: transparent;
+}
+
+.btn-ghost:hover {
+  color: var(--color-text-primary);
+  background: var(--color-surface-muted);
+}
+
+/* Cards */
+.card {
+  @apply rounded-2xl border transition-all duration-200;
+  background: var(--color-surface);
+  border-color: var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.card-elevated {
+  @apply rounded-2xl border transition-all duration-200;
+  background: var(--color-surface-elevated);
+  border-color: var(--color-border);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Inputs */
+.input-field {
+  @apply w-full px-4 py-3 rounded-xl text-sm transition-all duration-200;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+}
+
+.input-field:focus {
+  border-color: var(--color-focus);
+  box-shadow: 0 0 0 3px var(--color-focus-ring);
+  outline: none;
+}
+
+.input-field::placeholder {
+  color: var(--color-text-muted);
+}
+
+.input-field:disabled {
+  background: var(--color-surface-muted);
+  cursor: not-allowed;
+}
+
+/* Labels */
+.label {
+  @apply block text-sm font-medium mb-1.5;
+  color: var(--color-text-primary);
+}
+
+/* Badges */
+.badge {
+  @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium;
+}
+
+.badge-primary {
+  background: var(--color-danger-light);
+  color: var(--color-danger);
+  border: 1px solid rgba(179, 38, 45, 0.2);
+}
+
+.badge-success {
+  background: var(--color-success-light);
+  color: var(--color-success);
+  border: 1px solid rgba(30, 98, 75, 0.2);
+}
+
+.badge-warning {
+  background: var(--color-warning-light);
+  color: var(--color-warning);
+  border: 1px solid rgba(212, 168, 58, 0.3);
+}
+
+.badge-info {
+  background: var(--color-info-light);
+  color: var(--color-info);
+  border: 1px solid rgba(15, 74, 124, 0.2);
+}
+
+.badge-neutral {
+  background: var(--color-surface-muted);
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border);
+}
+
+/* Animations */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.4s var(--transition-base) forwards;
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.4s var(--transition-base) forwards;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.3s var(--transition-base) forwards;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+.dark .animate-shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+  background-size: 200% 100%;
+}
+
+/* Staggered Animation Delays */
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.4s; }
+.delay-5 { animation-delay: 0.5s; }
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ─── Karnataka Heritage Accents ──────────────────────────────────── */
+
+/* Subtle cultural pattern - Hoysala-inspired */
+.heritage-pattern {
+  position: relative;
+  overflow: hidden;
+}
+
+.heritage-pattern::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: 
+    radial-gradient(circle at 20% 20%, rgba(179, 38, 45, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(243, 201, 75, 0.03) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+/* Timeline rail with heritage gradient */
+.timeline-rail {
+  background: linear-gradient(180deg, var(--color-heritage-red) 0%, var(--color-kannada-gold) 100%);
+}
+
+.timeline-dot {
+  background: var(--color-kannada-gold);
+  box-shadow: 0 0 0 4px rgba(179, 38, 45, 0.2);
+}
+
+/* CTA Background */
+.cta-heritage {
+  background: linear-gradient(135deg, rgba(179, 38, 45, 0.12) 0%, rgba(243, 201, 75, 0.1) 100%);
+}
+
+/* Mobile Height Fix */
 .mobile-full {
   min-height: 100dvh;
 }
@@ -84,110 +606,95 @@ body {
   }
 }
 
-/* Floating animation */
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
+/* ─── Component-Specific Overrides ────────────────────────────────── */
+
+/* Map Container */
+.map-container {
+  @apply rounded-xl overflow-hidden;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-muted);
 }
 
-.animate-float {
-  animation: float 3s ease-in-out infinite;
+/* Chat Bubble */
+.chat-bubble {
+  animation: fade-in 0.3s var(--transition-base) forwards;
 }
 
-/* Shimmer effect */
-@keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
+/* File Upload Zone */
+.upload-zone {
+  @apply rounded-2xl border-2 border-dashed transition-all duration-200;
+  border-color: var(--color-border);
+  background: var(--color-surface-muted);
 }
 
-.animate-shimmer {
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+.upload-zone:hover,
+.upload-zone.active {
+  border-color: var(--color-primary);
+  background: var(--color-danger-light);
+}
+
+/* Progress Steps */
+.progress-step {
+  @apply flex items-center gap-3;
+}
+
+.progress-step::before {
+  content: '';
+  @apply w-2 h-2 rounded-full flex-shrink-0;
+  background: var(--color-border);
+  transition: all var(--transition-base);
+}
+
+.progress-step.active::before {
+  background: var(--color-primary);
+  box-shadow: 0 0 0 4px var(--color-focus-ring);
+}
+
+.progress-step.completed::before {
+  background: var(--color-success);
+}
+
+/* Loading Skeleton */
+.skeleton {
+  @apply animate-shimmer rounded;
+  background: linear-gradient(90deg, var(--color-surface-muted) 25%, var(--color-border) 50%, var(--color-surface-muted) 75%);
   background-size: 200% 100%;
-  animation: shimmer 2s infinite;
 }
 
-/* Glow effect */
-@keyframes glow {
-  0%, 100% { box-shadow: 0 0 20px rgba(233, 69, 96, 0.3); }
-  50% { box-shadow: 0 0 40px rgba(233, 69, 96, 0.6); }
+/* Empty State */
+.empty-state {
+  @apply text-center py-12;
 }
 
-.animate-glow {
-  animation: glow 2s ease-in-out infinite;
+.empty-state-icon {
+  @apply text-5xl mb-4 opacity-50;
 }
 
-/* Gradient text */
-.gradient-text {
-  background: linear-gradient(135deg, #e94560, #0f3460);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+.empty-state-title {
+  @apply font-semibold text-lg mb-2;
+  color: var(--color-text-primary);
 }
 
-/* Hover lift */
-.hover-lift {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+.empty-state-desc {
+  @apply text-sm;
+  color: var(--color-text-secondary);
 }
 
-.hover-lift:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
-}
-
-/* ── Karnataka theme ──────────────────────────────────────────────
-   Landing page only. Flag red + flag yellow, scoped by .landing-ka
-   so the rest of the app keeps the original palette. */
-.landing-ka {
-  --ka-red: #e41e20;
-  --ka-yellow: #ffce00;
-}
-
-.ka-gradient-bg {
-  background: linear-gradient(135deg, #e41e20 0%, #ffce00 100%);
-}
-
-.ka-text-gradient {
-  background: linear-gradient(100deg, #e41e20 0%, #ffce00 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-}
-
-.ka-text-gradient-reverse {
-  background: linear-gradient(100deg, #ffce00 0%, #e41e20 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-}
-
-.ka-cta-bg {
-  background: linear-gradient(135deg, rgba(228, 30, 32, 0.16) 0%, rgba(255, 206, 0, 0.12) 100%);
-}
-
-.ka-timeline-rail {
-  background: linear-gradient(180deg, #e41e20 0%, #ffce00 100%);
-}
-
-.ka-timeline-dot {
-  background: #ffce00;
-  box-shadow: 0 0 0 4px rgba(228, 30, 32, 0.3);
-}
-
-/* Landing backdrop: slow drifting brand glows */
-@keyframes ns-drift-a {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(7vw, 5vh, 0) scale(1.1); }
-}
-
-@keyframes ns-drift-b {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(-7vw, -5vh, 0) scale(1.12); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ns-bg-glow {
-    animation: none !important;
+/* ─── Print Styles ────────────────────────────────────────────────── */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  
+  .card,
+  .glass {
+    border: 1px solid #ccc !important;
+    box-shadow: none !important;
+    background: white !important;
   }
 }
