@@ -1774,7 +1774,15 @@ export default function ReportPage() {
             {step === 'workflow' && currentQuestion?.type === 'location' && (
               <div className="mb-2 flex items-center justify-between">
                 <span className="text-[10px] text-gray-400">{t('report.location_optional', lang)}</span>
-                <button onClick={handleSkipQuestion} className="text-[10px] text-primary hover:underline font-medium">{t('report.skip_short', lang)}</button>
+                <div className="flex items-center gap-2">
+                  <button onClick={handleSkipQuestion} className="text-[10px] text-primary hover:underline font-medium">{t('report.skip_short', lang)}</button>
+                  <button onClick={moveToNextQuestion}
+                    disabled={!pickedLocation && !location}
+                    className="p-2 rounded-xl gradient-bg text-white hover:opacity-90 transition disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1.5">
+                    <span className="text-xs font-medium">{t('btn.continue', lang)}</span>
+                    <ChevronRight size={14} />
+                  </button>
+                </div>
               </div>
             )}
 
@@ -1842,12 +1850,23 @@ export default function ReportPage() {
                 const hasCustomInput = step === 'workflow' && q && ['select', 'boolean', 'location', 'evidence'].includes(q.type);
                 const isCustomInputOpen = step === 'workflow' && q?.type === 'select' && showCustomInput;
                 
+                const gradientStyle = {
+                  background: 'linear-gradient(135deg, #B3262D 0%, #1E624B 100%)',
+                  color: 'white',
+                };
+                const isLocationDisabled = step === 'workflow' && q?.type === 'location' && !pickedLocation && !location;
+                const isSendDisabled = !inputValue.trim();
+                const isContinueDisabled = !!(hasCustomInput && !isCustomInputOpen && isLocationDisabled);
+                
                 if (hasCustomInput && !isCustomInputOpen) {
                   // For select/boolean/location/evidence questions, show Continue button
                   return (
                     <button onClick={moveToNextQuestion}
-                      disabled={step === 'workflow' && q?.type === 'location' && !pickedLocation && !location}
-                      className="p-3 rounded-xl gradient-bg text-white hover:opacity-90 transition disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2">
+                      disabled={isContinueDisabled}
+                      data-gradient="primary"
+                      className={`p-3 rounded-xl text-white hover:opacity-90 transition flex items-center justify-center gap-2 ${isContinueDisabled ? 'opacity-40 cursor-not-allowed' : 'hover:opacity-90'}`}
+                      style={{ opacity: isContinueDisabled ? 0.4 : 1, cursor: isContinueDisabled ? 'not-allowed' : 'pointer' }}
+                    >
                     <span className="text-sm font-medium">{t('btn.continue', lang)}</span>
                     <ChevronRight size={18} />
                     </button>
@@ -1861,8 +1880,11 @@ export default function ReportPage() {
                       else if (step === 'workflow') handleWorkflowAnswer();
                       else if (inputValue.trim()) handleFreeTextSubmit();
                     }}
-                    disabled={!inputValue.trim()}
-                    className="p-3 rounded-xl gradient-bg text-white hover:opacity-90 transition disabled:opacity-40">
+                    disabled={isSendDisabled}
+                    data-gradient="primary"
+                    className={`p-3 rounded-xl text-white hover:opacity-90 transition ${isSendDisabled ? 'opacity-40 cursor-not-allowed' : 'hover:opacity-90'}`}
+                    style={{ opacity: isSendDisabled ? 0.4 : 1, cursor: isSendDisabled ? 'not-allowed' : 'pointer' }}
+                  >
                     <Send size={20} />
                   </button>
                 );

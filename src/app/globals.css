@@ -237,3 +237,19 @@
 @utility animate-shimmer {
   animation: var(--animate-shimmer);
 }
+
+.gradient-bg,
+button[style*="linear-gradient(135deg, #B3262D 0%, #1E624B 100%)"] {
+  background: linear-gradient(135deg, var(--color-heritage-red) 0%, var(--color-forest-green) 100%) !important;
+  color: white !important;
+}
+
+.gradient-gold {
+  background: linear-gradient(135deg, var(--color-kannada-gold) 0%, var(--color-heritage-red) 100%) !important;
+}
+
+/* Force gradient on buttons with inline gradient style */
+button[data-gradient="primary"] {
+  background: linear-gradient(135deg, var(--color-heritage-red) 0%, var(--color-forest-green) 100%) !important;
+  color: white !important;
+}
